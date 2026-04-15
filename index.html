@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Цифровые носители информации | Тест 5 класс</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030812;--panel:#060f20;--panel2:#091628;
+  --cyan:#00f5ff;--cyan2:#00bcd4;--blue:#1565c0;--blue2:#0d47a1;
+  --green:#00e676;--red:#ff1744;
+  --text:#cce8f4;--text2:#7ab8d4;
+  --border:rgba(0,245,255,0.18);
+  --glow:0 0 16px rgba(0,245,255,0.35);
+  --glow2:0 0 32px rgba(0,245,255,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,245,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.04) 1px,transparent 1px);background-size:48px 48px;animation:gridScroll 20s linear infinite;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(21,101,192,0.18) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(0,245,255,0.07) 0%,transparent 60%);pointer-events:none;z-index:0}
+@keyframes gridScroll{0%{transform:translateY(0)}100%{transform:translateY(48px)}}
+.container{max-width:860px;margin:0 auto;padding:24px 16px 60px;position:relative;z-index:1}
+
+.header{text-align:center;padding:36px 0 28px}
+.header-badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;border:1px solid var(--border);padding:6px 18px;margin-bottom:16px;background:rgba(0,245,255,0.04);position:relative}
+.header-badge::before,.header-badge::after{content:'';position:absolute;width:6px;height:6px;background:var(--cyan);top:-3px}
+.header-badge::before{left:-3px}.header-badge::after{right:-3px}
+h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(20px,4vw,34px);letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#fff 0%,var(--cyan) 50%,var(--blue) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.header-sub{font-family:'Share Tech Mono',monospace;color:var(--text2);font-size:13px;letter-spacing:1px}
+
+.progress-wrap{margin:20px 0 28px}
+.progress-meta{display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--cyan2);margin-bottom:7px}
+.progress-bar-outer{width:100%;height:4px;background:rgba(0,245,255,0.1);border-radius:2px;overflow:hidden}
+.progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--blue2),var(--cyan));border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1);box-shadow:0 0 10px var(--cyan);width:0%}
+
+.question-card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:28px 26px;margin-bottom:18px;position:relative;animation:slideIn .35s cubic-bezier(.4,0,.2,1);box-shadow:var(--glow2),inset 0 0 40px rgba(0,245,255,0.02)}
+.question-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.q-type-badge{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan2);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.q-type-badge::before{content:'';display:inline-block;width:18px;height:1px;background:var(--cyan2)}
+.q-number{font-family:'Orbitron',sans-serif;font-size:11px;color:rgba(0,245,255,0.4);letter-spacing:2px;margin-bottom:8px}
+.q-text{font-size:16px;font-weight:400;line-height:1.55;color:#e8f4fb;margin-bottom:20px}
+
+.options-list{display:flex;flex-direction:column;gap:9px}
+.option-btn{background:rgba(6,22,40,0.8);border:1px solid rgba(0,245,255,0.12);border-radius:3px;padding:12px 16px;color:var(--text);font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;cursor:pointer;text-align:left;transition:all .2s ease;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
+.option-btn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .2s}
+.option-btn:hover:not(:disabled){border-color:rgba(0,245,255,0.35);background:rgba(0,245,255,0.06);color:#fff;transform:translateX(3px)}
+.option-btn.selected{border-color:var(--cyan);background:rgba(0,245,255,0.1);color:#fff;box-shadow:var(--glow)}
+.option-btn.selected::before{background:var(--cyan)}
+.option-btn.correct{border-color:var(--green);background:rgba(0,230,118,0.1);color:#fff}
+.option-btn.correct::before{background:var(--green)}
+.option-btn.wrong{border-color:var(--red);background:rgba(255,23,68,0.08);color:rgba(255,255,255,0.7)}
+.option-btn.wrong::before{background:var(--red)}
+.option-key{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--cyan2);min-width:22px;opacity:.7}
+.option-btn.selected .option-key,.option-btn.correct .option-key{opacity:1;color:var(--cyan)}
+
+.multiple-hint{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--cyan2);opacity:.7;margin-bottom:10px;letter-spacing:1px}
+.checkbox-option{display:flex;align-items:center;gap:13px;background:rgba(6,22,40,0.8);border:1px solid rgba(0,245,255,0.12);border-radius:3px;padding:11px 16px;cursor:pointer;transition:all .2s ease;font-size:15px;font-weight:300;color:var(--text);position:relative;overflow:hidden;user-select:none}
+.checkbox-option::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .2s}
+.checkbox-option:hover{border-color:rgba(0,245,255,0.35);background:rgba(0,245,255,0.06);color:#fff}
+.checkbox-option.selected{border-color:var(--cyan);background:rgba(0,245,255,0.1);color:#fff}
+.checkbox-option.selected::before{background:var(--cyan)}
+.checkbox-option.correct{border-color:var(--green);background:rgba(0,230,118,0.1)}
+.checkbox-option.correct::before{background:var(--green)}
+.checkbox-option.wrong{border-color:var(--red);background:rgba(255,23,68,0.08);color:rgba(255,255,255,0.7)}
+.checkbox-option.wrong::before{background:var(--red)}
+.custom-checkbox{width:18px;height:18px;border:1px solid rgba(0,245,255,0.4);border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.checkbox-option.selected .custom-checkbox,.checkbox-option.correct .custom-checkbox{background:var(--cyan);border-color:var(--cyan)}
+.checkbox-option.wrong .custom-checkbox{background:var(--red);border-color:var(--red)}
+
+.matching-wrap{display:flex;flex-direction:column;gap:10px}
+.match-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.match-term{background:rgba(21,101,192,0.15);border:1px solid rgba(21,101,192,0.35);border-radius:3px;padding:10px 14px;font-size:14px;color:#b3d4ef;font-weight:400}
+.match-arrow{color:var(--cyan2);font-family:'Share Tech Mono',monospace;font-size:16px;text-align:center;opacity:.6}
+.match-select{background:rgba(6,22,40,0.9);border:1px solid rgba(0,245,255,0.2);border-radius:3px;padding:10px 32px 10px 12px;color:var(--text);font-family:'Exo 2',sans-serif;font-size:14px;font-weight:300;cursor:pointer;outline:none;transition:border-color .2s;width:100%;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300f5ff' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.match-select:focus{border-color:var(--cyan);box-shadow:var(--glow)}
+.match-select option{background:#091628}
+.match-select.correct{border-color:var(--green)}
+.match-select.wrong{border-color:var(--red)}
+
+.order-list{display:flex;flex-direction:column;gap:8px}
+.order-item{background:rgba(6,22,40,0.8);border:1px solid rgba(0,245,255,0.12);border-radius:3px;padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--text)}
+.order-num{font-family:'Share Tech Mono',monospace;color:var(--cyan2);font-size:12px;min-width:24px}
+.order-label{flex:1}
+.order-select{background:rgba(6,22,40,0.9);border:1px solid rgba(0,245,255,0.2);border-radius:2px;padding:6px 28px 6px 10px;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:13px;outline:none;cursor:pointer;transition:border-color .2s;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2300f5ff' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+.order-select:focus{border-color:var(--cyan)}
+.order-select option{background:#091628}
+.order-select.correct{border-color:var(--green)}
+.order-select.wrong{border-color:var(--red)}
+
+.text-input{width:100%;background:rgba(6,22,40,0.8);border:1px solid rgba(0,245,255,0.2);border-radius:3px;padding:12px 16px;color:#fff;font-family:'Exo 2',sans-serif;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s;letter-spacing:.5px}
+.text-input:focus{border-color:var(--cyan);box-shadow:var(--glow)}
+.text-input.correct{border-color:var(--green)}
+.text-input.wrong{border-color:var(--red)}
+.text-input::placeholder{color:rgba(0,245,255,0.25)}
+
+.feedback{margin-top:14px;padding:11px 16px;border-radius:3px;font-size:13px;font-family:'Share Tech Mono',monospace;letter-spacing:.4px;line-height:1.5}
+.feedback.correct{background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.3);color:var(--green)}
+.feedback.wrong{background:rgba(255,23,68,0.06);border:1px solid rgba(255,23,68,0.25);color:#ff6b8a}
+
+.hint-wrap{margin-top:18px}
+.btn-check{background:transparent;border:1px solid var(--cyan);color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:12px 30px;cursor:pointer;border-radius:2px;transition:all .25s ease;position:relative;overflow:hidden}
+.btn-check::before{content:'';position:absolute;inset:0;background:var(--cyan);transform:translateX(-100%);transition:transform .25s ease;z-index:0}
+.btn-check span{position:relative;z-index:1}
+.btn-check:hover::before{transform:translateX(0)}
+.btn-check:hover{color:var(--bg)}
+.btn-check:disabled{opacity:.4;cursor:default}
+.btn-check:disabled::before{display:none}
+.btn-check:disabled:hover{color:var(--cyan)}
+
+.nav-wrap{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.btn-nav{background:transparent;border:1px solid rgba(0,245,255,0.25);color:var(--text2);font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;padding:11px 22px;cursor:pointer;border-radius:2px;transition:all .2s ease;text-transform:uppercase}
+.btn-nav:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-nav:disabled{opacity:.25;cursor:default}
+.btn-nav.primary{border-color:var(--cyan);color:var(--cyan);box-shadow:var(--glow)}
+.btn-nav.primary:hover{background:var(--cyan);color:var(--bg)}
+
+.dots-wrap{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.dot{width:22px;height:6px;border-radius:3px;background:rgba(0,245,255,0.1);cursor:pointer;transition:all .2s;border:none;padding:0}
+.dot.active{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.dot.answered{background:rgba(0,245,255,0.3)}
+.dot.correct-dot{background:rgba(0,230,118,0.55)}
+.dot.wrong-dot{background:rgba(255,23,68,0.55)}
+
+.scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);pointer-events:none;z-index:100}
+
+/* ── RESULT ── */
+.result-screen{display:none;text-align:center;padding:32px 10px 20px;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.result-score-ring{width:170px;height:170px;margin:0 auto 22px;position:relative}
+.score-circle-bg{fill:none;stroke:rgba(0,245,255,0.08);stroke-width:8}
+.score-circle-fill{fill:none;stroke:url(#scoreGrad2);stroke-width:8;stroke-linecap:round;stroke-dasharray:471;stroke-dashoffset:471;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
+.score-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.score-num{font-family:'Orbitron',sans-serif;font-size:40px;font-weight:900;background:linear-gradient(135deg,#fff,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.score-denom{font-family:'Share Tech Mono',monospace;color:var(--text2);font-size:13px;margin-top:4px}
+.result-title{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#fff,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px}
+.result-msg{color:var(--text2);font-size:14px;line-height:1.6;margin-bottom:22px;max-width:500px;margin-left:auto;margin-right:auto}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:0 auto 22px}
+.stat-cell{background:var(--panel2);border:1px solid var(--border);border-radius:3px;padding:14px 8px;text-align:center}
+.stat-val{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:700;color:var(--cyan)}
+.stat-label{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:1px;margin-top:3px;text-transform:uppercase}
+.chart-wrap{margin:0 auto 22px;max-width:440px}
+.chart-title{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--cyan2);letter-spacing:3px;text-transform:uppercase;text-align:left;margin-bottom:10px}
+#resultChart{width:100%;border:1px solid var(--border);border-radius:3px;background:rgba(6,22,40,0.6);display:block}
+.result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-restart{background:transparent;border:1px solid var(--cyan);color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:12px 26px;cursor:pointer;border-radius:2px;transition:all .25s;position:relative;overflow:hidden}
+.btn-restart::before{content:'';position:absolute;inset:0;background:var(--cyan);transform:translateX(-100%);transition:transform .25s;z-index:0}
+.btn-restart span{position:relative;z-index:1}
+.btn-restart:hover::before{transform:translateX(0)}
+.btn-restart:hover{color:var(--bg)}
+.btn-errors{background:transparent;border:1px solid rgba(255,107,138,0.6);color:#ff6b8a;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:12px 26px;cursor:pointer;border-radius:2px;transition:all .25s;position:relative;overflow:hidden}
+.btn-errors::before{content:'';position:absolute;inset:0;background:var(--red);transform:translateX(-100%);transition:transform .25s;z-index:0}
+.btn-errors span{position:relative;z-index:1}
+.btn-errors:hover::before{transform:translateX(0)}
+.btn-errors:hover{color:#fff}
+.btn-errors:disabled{opacity:.3;cursor:default}
+.btn-errors:disabled::before{display:none}
+.btn-errors:disabled:hover{color:#ff6b8a}
+
+/* ── REVIEW ── */
+.review-screen{display:none;animation:fadeIn .4s ease}
+.review-header{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;padding-top:8px}
+.review-title{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#fff,#ff6b8a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.btn-back{background:transparent;border:1px solid rgba(0,245,255,0.3);color:var(--text2);font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;padding:8px 18px;cursor:pointer;border-radius:2px;transition:all .2s;text-transform:uppercase;flex-shrink:0}
+.btn-back:hover{border-color:var(--cyan);color:var(--cyan)}
+.review-card{background:var(--panel);border:1px solid rgba(255,23,68,0.22);border-radius:4px;padding:20px 20px 16px;margin-bottom:14px;position:relative}
+.review-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,23,68,0.5),transparent)}
+.review-q-num{font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(255,107,138,0.65);letter-spacing:3px;margin-bottom:6px;text-transform:uppercase}
+.review-q-text{font-size:15px;color:#e8f4fb;line-height:1.5;margin-bottom:12px;font-weight:400}
+.review-answers{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.review-ans-row{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-family:'Share Tech Mono',monospace;line-height:1.45}
+.review-ans-label{min-width:80px;color:var(--text2);flex-shrink:0;font-size:11px}
+.review-ans-val{color:#e8f4fb}
+.review-ans-val.good{color:var(--green)}
+.review-ans-val.bad{color:#ff6b8a}
+.review-fb{font-size:12px;font-family:'Share Tech Mono',monospace;color:rgba(200,230,244,0.6);border-top:1px solid rgba(255,23,68,0.12);padding-top:10px;line-height:1.55}
+
+@media(max-width:600px){
+  .match-row{grid-template-columns:1fr}
+  .match-arrow{display:none}
+  .result-stats{grid-template-columns:1fr 1fr}
+  .question-card{padding:18px 13px}
+}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="container">
+
+  <header class="header">
+    <div class="header-badge">ИНФОРМАТИКА · 5 КЛАСС · МОДУЛЬ 03</div>
+    <h1>Цифровые носители<br>информации</h1>
+    <div class="header-sub">40 заданий · разные типы · максимум 10 баллов</div>
+  </header>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-meta">
+      <span id="progressLabel">ВОПРОС 1 / 40</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  </div>
+
+  <div id="quizArea"></div>
+  <div class="dots-wrap" id="dotsWrap"></div>
+  <div class="nav-wrap" id="navWrap">
+    <button class="btn-nav" id="btnPrev" onclick="navigate(-1)">← НАЗАД</button>
+    <button class="btn-nav primary" id="btnNext" onclick="navigate(1)">ДАЛЕЕ →</button>
+    <button class="btn-nav primary" id="btnFinish" onclick="showResult()" style="display:none">ЗАВЕРШИТЬ ТЕСТ</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-screen" id="resultScreen">
+    <div class="result-score-ring">
+      <svg width="170" height="170" viewBox="0 0 170 170">
+        <defs>
+          <linearGradient id="scoreGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1565c0"/>
+            <stop offset="100%" style="stop-color:#00f5ff"/>
+          </linearGradient>
+        </defs>
+        <circle class="score-circle-bg" cx="85" cy="85" r="75"/>
+        <circle class="score-circle-fill" id="scoreCircle" cx="85" cy="85" r="75"/>
+      </svg>
+      <div class="score-center">
+        <div class="score-num" id="scoreNum">0</div>
+        <div class="score-denom">из 10</div>
+      </div>
+    </div>
+    <div class="result-title" id="resultTitle">—</div>
+    <div class="result-msg" id="resultMsg">—</div>
+    <div class="result-stats">
+      <div class="stat-cell"><div class="stat-val" id="statCorrect">0</div><div class="stat-label">Верных</div></div>
+      <div class="stat-cell"><div class="stat-val" id="statWrong">0</div><div class="stat-label">Ошибок</div></div>
+      <div class="stat-cell"><div class="stat-val" id="statPct">0%</div><div class="stat-label">Точность</div></div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">▸ результат по разделам</div>
+      <canvas id="resultChart" width="440" height="190"></canvas>
+    </div>
+    <div class="result-btns">
+      <button class="btn-errors" id="btnErrors" onclick="showReview()"><span>✗ РАЗБОР ОШИБОК</span></button>
+      <button class="btn-restart" onclick="restartQuiz()"><span>↺ ПРОЙТИ СНОВА</span></button>
+    </div>
+  </div>
+
+  <!-- REVIEW -->
+  <div class="review-screen" id="reviewScreen">
+    <div class="review-header">
+      <button class="btn-back" onclick="backToResult()">← К ИТОГАМ</button>
+      <div class="review-title" id="reviewTitle">РАЗБОР ОШИБОК</div>
+    </div>
+    <div id="reviewContent"></div>
+    <div style="text-align:center;margin-top:20px">
+      <button class="btn-back" onclick="backToResult()">← ВЕРНУТЬСЯ К ИТОГАМ</button>
+    </div>
+  </div>
+
+</div>
+<script>
+/* ============================================================
+   40 ВОПРОСОВ — Цифровые носители информации, 5 класс
+   Типы: single | multi | match | order | input
+   ORDER: ans[i] = выбранная 1-based позиция для элемента i
+          q.cor[i] = правильная 1-based позиция для элемента i
+   ============================================================ */
+const Q=[
+// ═══════════ ЗНАНИЕ (1–14) ════════════════════════════════════
+{id:1,type:'single',cat:'ЗНАНИЕ',
+ text:'Что такое носитель информации?',
+ opts:['Программа для хранения данных','Физическое устройство или материал для записи и хранения информации','Способ передачи информации по сети','Единица измерения объёма данных'],
+ cor:1,fb:'Носитель информации — это физическое устройство или материал, на котором можно записывать и хранить данные.'},
+
+{id:2,type:'single',cat:'ЗНАНИЕ',
+ text:'Какой из носителей является магнитным?',
+ opts:['CD-диск (Компакт-диск)','HDD (Жёсткий диск)','USB-флешка','DVD-диск'],
+ cor:1,fb:'HDD (Жёсткий диск) хранит данные на вращающихся магнитных пластинах.'},
+
+{id:3,type:'single',cat:'ЗНАНИЕ',
+ text:'Какой носитель считывается лазерным лучом?',
+ opts:['HDD (Жёсткий диск)','USB-флешка','CD-диск (Компакт-диск)','SSD (Твердотельный накопитель)'],
+ cor:2,fb:'CD, DVD и Blu-ray — оптические носители, данные на которых считывает лазерный луч.'},
+
+{id:4,type:'single',cat:'ЗНАНИЕ',
+ text:'Что такое SSD (Твердотельный накопитель)?',
+ opts:['Оптический диск','Магнитная лента','Накопитель на основе флеш-памяти без движущихся частей','Тип виниловой пластинки'],
+ cor:2,fb:'SSD (Твердотельный накопитель) хранит данные в микросхемах флеш-памяти, не имеет движущихся частей.'},
+
+{id:5,type:'single',cat:'ЗНАНИЕ',
+ text:'Какая единица информации является наименьшей?',
+ opts:['Байт','Килобайт','Бит','Мегабайт'],
+ cor:2,fb:'Бит (0 или 1) — наименьшая единица цифровой информации.'},
+
+{id:6,type:'single',cat:'ЗНАНИЕ',
+ text:'Сколько байт содержится в одном килобайте?',
+ opts:['100','512','1000','1024'],
+ cor:3,fb:'1 Килобайт = 1024 байт в двоичной системе счисления.'},
+
+{id:7,type:'single',cat:'ЗНАНИЕ',
+ text:'Что такое облачное хранилище?',
+ opts:['Хранилище внутри системного блока','Флешка с беспроводным подключением','Удалённое хранение данных на серверах через интернет','Резервная копия на DVD-диске'],
+ cor:2,fb:'Облачное хранилище — сервис хранения данных на удалённых серверах, доступный через интернет.'},
+
+{id:8,type:'single',cat:'ЗНАНИЕ',
+ text:'Что означает буква «R» в названии носителя «DVD-R»?',
+ opts:['Readable — только для чтения','Recordable — можно записать один раз','Rewritable — можно перезаписывать','Remote — дистанционный'],
+ cor:1,fb:'DVD-R (Recordable) — запись один раз. DVD-RW (Rewritable) — многократная перезапись.'},
+
+{id:9,type:'single',cat:'ЗНАНИЕ',
+ text:'Как называется процесс записи данных на CD или DVD?',
+ opts:['Форматирование','Дефрагментация','Прожиг (запись)','Архивирование'],
+ cor:2,fb:'Запись на оптический диск называют «прожигом» — лазер выжигает метки на поверхности диска.'},
+
+{id:10,type:'single',cat:'ЗНАНИЕ',
+ text:'Какой порт используется для подключения USB-флешки?',
+ opts:['HDMI','VGA','USB-порт','Ethernet'],
+ cor:2,fb:'Флешки подключаются через USB-порт (Universal Serial Bus) — универсальный порт для внешних устройств.'},
+
+{id:11,type:'multi',cat:'ЗНАНИЕ',
+ text:'Выберите ВСЕ цифровые носители информации:',
+ opts:['USB-флешка','Книга','HDD (Жёсткий диск)','Папирус','SSD (Твердотельный накопитель)','Виниловая пластинка'],
+ cor:[0,2,4],fb:'Цифровые носители: флешка, HDD, SSD. Книга, папирус и виниловая пластинка — аналоговые.'},
+
+{id:12,type:'multi',cat:'ЗНАНИЕ',
+ text:'Выберите ВСЕ оптические носители информации:',
+ opts:['CD-диск (Компакт-диск)','HDD (Жёсткий диск)','DVD-диск','SSD (Твердотельный накопитель)','Blu-ray диск','USB-флешка'],
+ cor:[0,2,4],fb:'Оптические носители: CD, DVD и Blu-ray — все считываются лазерным лучом.'},
+
+{id:13,type:'match',cat:'ЗНАНИЕ',
+ text:'Установите соответствие между носителем и его типом:',
+ pairs:[
+   {term:'CD-ROM (Компакт-диск)',def:'Оптический диск'},
+   {term:'HDD (Жёсткий диск)',def:'Магнитный накопитель'},
+   {term:'USB-флешка',def:'Флеш-память'},
+   {term:'SSD (Твердотельный накопитель)',def:'Твердотельная флеш-память'}
+ ],fb:'CD-ROM — оптический, HDD — магнитный, USB-флешка — флеш-память, SSD — твердотельный накопитель.'},
+
+{id:14,type:'input',cat:'ЗНАНИЕ',
+ text:'Сколько бит содержится в одном байте? (введите число)',
+ cor:['8','восемь'],fb:'1 Байт = 8 бит. Это основа цифрового хранения данных.'},
+
+// ═══════════ ПОНИМАНИЕ (15–28) ════════════════════════════════
+{id:15,type:'single',cat:'ПОНИМАНИЕ',
+ text:'Почему SSD (Твердотельный накопитель) быстрее HDD (Жёсткого диска)?',
+ opts:['У SSD больший физический размер','SSD не нуждается в механическом поиске — нет движущихся частей','SSD подключается по медленному порту','HDD имеет меньший объём памяти'],
+ cor:1,fb:'SSD не имеет вращающихся дисков и считывающей головки, поэтому данные считываются мгновенно.'},
+
+{id:16,type:'single',cat:'ПОНИМАНИЕ',
+ text:'Зачем нужно «безопасно извлекать» флешку перед отключением?',
+ opts:['Чтобы флешка не перегрелась','Можно вытаскивать в любой момент','Чтобы завершить запись данных и не повредить файловую систему','Чтобы удалить вирусы'],
+ cor:2,fb:'При безопасном извлечении завершается запись буферизованных данных, снижается риск повреждения файловой системы.'},
+
+{id:17,type:'single',cat:'ПОНИМАНИЕ',
+ text:'Что происходит с данными на HDD (Жёстком диске) при воздействии сильного магнита?',
+ opts:['Данные дублируются','Ничего не происходит','Данные могут быть частично или полностью уничтожены','Диск начинает работать быстрее'],
+ cor:2,fb:'HDD хранит данные в магнитных доменах. Мощный магнит может размагнитить пластины и уничтожить информацию.'},
+
+{id:18,type:'single',cat:'ПОНИМАНИЕ',
+ text:'Почему важно делать резервные копии данных?',
+ opts:['Чтобы освободить место на диске','Чтобы не потерять данные при поломке носителя или вирусной атаке','Резервные копии не нужны при наличии антивируса','Только чтобы передавать файлы другим'],
+ cor:1,fb:'Резервная копия защищает от потери данных при поломке, вирусах, случайном удалении.'},
+
+{id:19,type:'single',cat:'ПОНИМАНИЕ',
+ text:'Какой носитель наиболее устойчив к воздействию магнитного поля?',
+ opts:['HDD (Жёсткий диск)','Магнитная дискета','CD-диск (Компакт-диск)','Магнитная лента'],
+ cor:2,fb:'CD-диск — оптический носитель, данные хранятся как физические углубления. Магнит на него не действует.'},
+
+{id:20,type:'single',cat:'ПОНИМАНИЕ',
+ text:'Чем USB-флешка лучше CD-диска для переноски файлов?',
+ opts:['Флешка дешевле','Флешку можно многократно перезаписывать, и она компактнее','CD вмещает больше данных','CD работает быстрее'],
+ cor:1,fb:'Флешку можно перезаписывать неограниченно, она меньше и удобнее в переноске, чем CD-диск.'},
+
+{id:21,type:'single',cat:'ПОНИМАНИЕ',
+ text:'Что произойдёт с CD-диском, если сильно его поцарапать с рабочей стороны?',
+ opts:['Ничего, царапины не влияют','Диск будет читаться с ошибками или не читаться вовсе','Диск перестанет вращаться','Данные автоматически восстановятся'],
+ cor:1,fb:'Царапины на рабочей поверхности мешают лазеру считывать данные — диск читается с ошибками или не читается.'},
+
+{id:22,type:'multi',cat:'ПОНИМАНИЕ',
+ text:'Какие факторы могут повредить USB-флешку? (выберите все верные)',
+ opts:['Попадание воды','Статическое электричество','Хранение в тёмном месте','Воздействие сильного магнита','Механический удар'],
+ cor:[0,1,4],fb:'Флешку повреждают вода, статическое электричество и удары. Магниты опасны для HDD, но не для флеш-памяти.'},
+
+{id:23,type:'multi',cat:'ПОНИМАНИЕ',
+ text:'Выберите ВСЕ верные утверждения о SSD (Твердотельном накопителе):',
+ opts:['Не имеет движущихся механических частей','Работает медленнее HDD (Жёсткого диска)','Хранит данные в микросхемах флеш-памяти','Сильно шумит при работе','Устойчив к ударам и вибрации'],
+ cor:[0,2,4],fb:'SSD: нет движущихся частей, использует флеш-память, устойчив к ударам. Он тише и быстрее HDD.'},
+
+{id:24,type:'multi',cat:'ПОНИМАНИЕ',
+ text:'Что является преимуществом облачного хранилища? (выберите все верные)',
+ opts:['Доступ с любого устройства через интернет','Не нужно интернет-подключение','Данные не пропадут при поломке личного устройства','Безлимитный объём всегда бесплатно','Удобно для обмена файлами'],
+ cor:[0,2,4],fb:'Облако: доступ с любого устройства, защита при поломке личного устройства, удобный обмен. Нужен интернет, объём ограничен.'},
+
+{id:25,type:'match',cat:'ПОНИМАНИЕ',
+ text:'Соотнесите характеристику с типом носителя:',
+ pairs:[
+   {term:'Вращающиеся магнитные пластины',def:'HDD (Жёсткий диск)'},
+   {term:'Считывание лазерным лучом',def:'CD/DVD-диск'},
+   {term:'Нет движущихся частей, быстрый доступ',def:'SSD (Твердотельный накопитель)'},
+   {term:'Компактный, съёмный, перезаписываемый',def:'USB-флешка'}
+ ],fb:'HDD — магнитные пластины; CD/DVD — лазер; SSD — флеш без механики; флешка — компактная и съёмная.'},
+
+{id:26,type:'match',cat:'ПОНИМАНИЕ',
+ text:'Соотнесите носитель с его примерной максимальной ёмкостью:',
+ pairs:[
+   {term:'Стандартный CD-диск',def:'~700 Мб'},
+   {term:'Стандартный DVD-диск',def:'~4,7 Гб'},
+   {term:'Современный HDD (Жёсткий диск)',def:'До нескольких Тб'},
+   {term:'Стандартная USB-флешка',def:'От 4 Гб до 256 Гб'}
+ ],fb:'CD — 700 Мб, DVD — 4,7 Гб, HDD — терабайты, флешки — от 4 до 256 Гб.'},
+
+{id:27,type:'order',cat:'ПОНИМАНИЕ',
+ text:'Расставьте единицы информации от МЕНЬШЕГО к БОЛЬШЕМУ. Укажите позицию каждой (1 = наименьший):',
+ // items[0]=Мегабайт→pos4, items[1]=Бит→pos1, items[2]=Гигабайт→pos5, items[3]=Байт→pos2, items[4]=Килобайт→pos3
+ items:['Мегабайт','Бит','Гигабайт','Байт','Килобайт'],
+ cor:[4,1,5,2,3],
+ fb:'Правильный порядок: Бит(1) → Байт(2) → Килобайт(3) → Мегабайт(4) → Гигабайт(5).'},
+
+{id:28,type:'input',cat:'ПОНИМАНИЕ',
+ text:'На HDD (Жёстком диске) объёмом 1 Тб сколько содержится гигабайт? (введите число)',
+ cor:['1024','1 024'],fb:'1 Тб = 1024 Гб. Каждая единица измерения в 1024 раза больше предыдущей.'},
+
+// ═══════════ ПРИМЕНЕНИЕ (29–40) ═══════════════════════════════
+{id:29,type:'single',cat:'ПРИМЕНЕНИЕ',
+ text:'Ученик хочет сохранить проект (50 Мб) и носить его с собой. Что выбрать?',
+ opts:['CD-ROM (только для чтения)','USB-флешка на 4 Гб','Виниловая пластинка','HDD (Жёсткий диск) на 2 Тб'],
+ cor:1,fb:'USB-флешка компактна, вмещает 4 Гб (намного больше 50 Мб) и удобна для переноски.'},
+
+{id:30,type:'single',cat:'ПРИМЕНЕНИЕ',
+ text:'Для долгосрочного хранения большого архива видео (несколько Тб) лучше подойдёт:',
+ opts:['USB-флешка на 32 Гб','CD-диски (Компакт-диски)','HDD (Жёсткий диск) большого объёма','Облако с бесплатным тарифом 5 Гб'],
+ cor:2,fb:'HDD (Жёсткий диск) большого объёма оптимален для хранения терабайт данных. Флешка мала, CD неудобны, бесплатное облако ограничено.'},
+
+{id:31,type:'single',cat:'ПРИМЕНЕНИЕ',
+ text:'HDD (Жёсткий диск) компьютера полностью заполнен. Что НЕ поможет решить проблему?',
+ opts:['Удалить ненужные файлы','Перенести файлы в облачное хранилище','Подключить внешний HDD (Жёсткий диск)','Купить новую клавиатуру'],
+ cor:3,fb:'Клавиатура не влияет на объём хранилища. Помогут: удаление файлов, облако или внешний накопитель.'},
+
+{id:32,type:'single',cat:'ПРИМЕНЕНИЕ',
+ text:'На носителе 8 Гб уже занято 6 Гб. Сколько места осталось?',
+ opts:['1 Гб','2 Гб','4 Гб','14 Гб'],
+ cor:1,fb:'8 Гб − 6 Гб = 2 Гб свободного места.'},
+
+{id:33,type:'single',cat:'ПРИМЕНЕНИЕ',
+ text:'Флешка объёмом 16 Гб. Сколько фильмов по 4 Гб каждый можно записать?',
+ opts:['2','4','8','16'],
+ cor:1,fb:'16 Гб ÷ 4 Гб = 4 фильма.'},
+
+{id:34,type:'single',cat:'ПРИМЕНЕНИЕ',
+ text:'Что лучше выбрать для ежедневного резервного копирования данных?',
+ opts:['Новый CD-диск (Компакт-диск) каждый день','Внешний HDD (Жёсткий диск) или облачное хранилище','Виниловую пластинку','Магнитную ленту'],
+ cor:1,fb:'Внешний HDD или облако удобны для ежедневного резервного копирования: большой объём и удобство.'},
+
+{id:35,type:'multi',cat:'ПРИМЕНЕНИЕ',
+ text:'Какие действия помогут сохранить данные на флешке? (выберите все верные)',
+ opts:['Безопасно извлекать перед отключением','Хранить рядом с магнитами','Делать резервные копии важных файлов','Регулярно проверять антивирусом','Вытаскивать во время записи'],
+ cor:[0,2,3],fb:'Безопасно извлекайте, делайте копии и проверяйте антивирусом. Магниты и извлечение во время записи — опасны.'},
+
+{id:36,type:'multi',cat:'ПРИМЕНЕНИЕ',
+ text:'Учитель попросил сдать проект в электронном виде. Какие способы подходят? (выберите все)',
+ opts:['Отправить файл по электронной почте','Записать на флешку и принести','Распечатать и сдать бумагу','Загрузить в облако и поделиться ссылкой','Записать на виниловую пластинку'],
+ cor:[0,1,3],fb:'Электронный вид: e-mail, флешка, облако. Бумага и пластинка — не электронный формат.'},
+
+{id:37,type:'match',cat:'ПРИМЕНЕНИЕ',
+ text:'Соотнесите задачу с подходящим носителем:',
+ pairs:[
+   {term:'Хранить фильмотеку объёмом 10 Тб',def:'HDD (Жёсткий диск) большого объёма'},
+   {term:'Скопировать презентацию между школами',def:'USB-флешка'},
+   {term:'Хранить фото с доступом из любой точки',def:'Облачное хранилище'},
+   {term:'Установочный диск программы 2005 года',def:'CD/DVD-диск'}
+ ],fb:'Каждый носитель оптимален для своей задачи: HDD — большой объём, флешка — переноска, облако — везде.'},
+
+{id:38,type:'match',cat:'ПРИМЕНЕНИЕ',
+ text:'Соотнесите проблему с правильным решением:',
+ pairs:[
+   {term:'Флешка не определяется компьютером',def:'Попробовать другой USB-порт'},
+   {term:'Закончилось место на HDD (Жёстком диске)',def:'Удалить ненужные файлы'},
+   {term:'Нужно поделиться файлом с другом онлайн',def:'Загрузить в облачное хранилище'},
+   {term:'Боюсь потерять важные данные',def:'Сделать резервную копию'}
+ ],fb:'Каждой проблеме — своё решение: порт, очистка диска, облако или резервная копия.'},
+
+{id:39,type:'order',cat:'ПРИМЕНЕНИЕ',
+ text:'Расставьте шаги копирования файла на флешку в правильном порядке. Укажите позицию каждого шага:',
+ // items[0]=Вставить флешку→pos1, items[1]=Открыть папку→pos2, items[2]=Скопировать→pos3,
+ // items[3]=Открыть флешку→pos4, items[4]=Вставить файл→pos5, items[5]=Извлечь флешку→pos6
+ items:['Вставить флешку в порт','Открыть папку с файлом','Скопировать файл (Ctrl+C)','Открыть флешку в проводнике','Вставить файл (Ctrl+V)','Безопасно извлечь флешку'],
+ cor:[1,2,3,4,5,6],
+ fb:'Порядок: вставить флешку(1) → открыть папку(2) → скопировать(3) → открыть флешку(4) → вставить(5) → извлечь(6).'},
+
+{id:40,type:'input',cat:'ПРИМЕНЕНИЕ',
+ text:'У тебя есть флешка на 32 Гб. Ты записал 16 Гб. Сколько гигабайт осталось свободно?',
+ cor:['16','шестнадцать'],fb:'32 Гб − 16 Гб = 16 Гб свободного места.'},
+];
+
+const TOTAL=Q.length; // 40
+
+/* ── STATE ── */
+let cur=0;
+let ans=new Array(TOTAL).fill(null);
+let chk=new Array(TOTAL).fill(false);
+
+/* ── SCORING ── */
+function isOk(q,a){
+  if(a===null||a===undefined)return false;
+  if(q.type==='single')return a===q.cor;
+  if(q.type==='multi'){
+    if(!Array.isArray(a)||a.length===0)return false;
+    return a.length===q.cor.length&&q.cor.every(c=>a.includes(c));
+  }
+  if(q.type==='match'){
+    if(!Array.isArray(a))return false;
+    return q.pairs.every((p,i)=>a[i]===p.def);
+  }
+  if(q.type==='order'){
+    if(!Array.isArray(a))return false;
+    return q.cor.every((c,i)=>Number(a[i])===c);
+  }
+  if(q.type==='input'){
+    const v=(a||'').trim().toLowerCase();
+    return q.cor.some(c=>c.toLowerCase()===v);
+  }
+  return false;
+}
+
+/* ── RENDER ── */
+function render(){
+  updateProgress();renderDots();
+  const q=Q[cur],a=ans[cur],ck=chk[cur];
+  let h=`<div class="question-card">
+    <div class="q-type-badge">${q.cat}</div>
+    <div class="q-number">ВОПРОС ${cur+1} ИЗ ${TOTAL}</div>
+    <div class="q-text">${q.text}</div>`;
+  if(q.type==='single')h+=renderSingle(q,a,ck);
+  else if(q.type==='multi')h+=renderMulti(q,a,ck);
+  else if(q.type==='match')h+=renderMatch(q,a,ck);
+  else if(q.type==='order')h+=renderOrder(q,a,ck);
+  else if(q.type==='input')h+=renderInput(q,a,ck);
+  h+=`<div class="hint-wrap"><button class="btn-check" ${ck?'disabled':''} onclick="checkAns()"><span>${ck?'✓ ПРОВЕРЕНО':'ПРОВЕРИТЬ'}</span></button></div>`;
+  if(ck){const ok=isOk(q,a);h+=`<div class="feedback ${ok?'correct':'wrong'}">${ok?'✓ Верно! ':'✗ Неверно. '}${q.fb}</div>`;}
+  h+=`</div>`;
+  document.getElementById('quizArea').innerHTML=h;
+  document.getElementById('btnPrev').disabled=cur===0;
+  const last=cur===TOTAL-1;
+  document.getElementById('btnNext').style.display=last?'none':'';
+  document.getElementById('btnFinish').style.display=last?'':'none';
+}
+
+function renderSingle(q,a,ck){
+  const L=['A','B','C','D','E'];
+  let h='<div class="options-list">';
+  q.opts.forEach((o,i)=>{
+    let c='';
+    if(ck){if(i===q.cor)c='correct';else if(a===i)c='wrong';}
+    else if(a===i)c='selected';
+    h+=`<button class="option-btn ${c}" ${ck?'disabled':''} onclick="pickSingle(${i})"><span class="option-key">${L[i]}</span>${o}</button>`;
+  });
+  return h+'</div>';
+}
+
+function renderMulti(q,a,ck){
+  const sel=Array.isArray(a)?a:[];
+  let h='<div class="multiple-hint">▸ ВЫБЕРИТЕ ВСЕ ПОДХОДЯЩИЕ ОТВЕТЫ</div><div class="options-list">';
+  q.opts.forEach((o,i)=>{
+    let c='';
+    if(ck){if(q.cor.includes(i))c='correct';else if(sel.includes(i))c='wrong';}
+    else if(sel.includes(i))c='selected';
+    const show=sel.includes(i)||(ck&&q.cor.includes(i));
+    h+=`<div class="checkbox-option ${c}" ${ck?'':(`onclick="toggleMulti(${i})"`)}>
+      <div class="custom-checkbox"><svg width="10" height="8" viewBox="0 0 10 8" fill="none" style="display:${show?'block':'none'}"><path d="M1 4l3 3 5-6" stroke="#030812" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>${o}</div>`;
+  });
+  return h+'</div>';
+}
+
+function renderMatch(q,a,ck){
+  if(!q._sh)q._sh=[...q.pairs.map(p=>p.def)].sort(()=>Math.random()-0.5);
+  const sel=Array.isArray(a)?a:new Array(q.pairs.length).fill('');
+  let h='<div class="matching-wrap">';
+  q.pairs.forEach((p,i)=>{
+    const c=ck?(sel[i]===p.def?'correct':'wrong'):'';
+    h+=`<div class="match-row">
+      <div class="match-term">${p.term}</div>
+      <div class="match-arrow">→</div>
+      <select class="match-select ${c}" ${ck?'disabled':''} onchange="pickMatch(${i},this.value)">
+        <option value="">— выберите —</option>
+        ${q._sh.map(d=>`<option value="${d}" ${sel[i]===d?'selected':''}>${d}</option>`).join('')}
+      </select></div>`;
+  });
+  return h+'</div>';
+}
+
+function renderOrder(q,a,ck){
+  const sel=Array.isArray(a)?a:new Array(q.items.length).fill(0);
+  let h='<div class="multiple-hint">▸ УКАЖИТЕ ПОЗИЦИЮ КАЖДОГО ЭЛЕМЕНТА (1 = первый)</div><div class="order-list">';
+  q.items.forEach((item,i)=>{
+    const ch=Number(sel[i])||0;
+    const c=ck?(ch===q.cor[i]?'correct':'wrong'):'';
+    h+=`<div class="order-item">
+      <span class="order-num">${String(i+1).padStart(2,'0')}</span>
+      <span class="order-label">${item}</span>
+      <select class="order-select ${c}" ${ck?'disabled':''} onchange="pickOrder(${i},parseInt(this.value))">
+        <option value="0">—</option>
+        ${q.items.map((_,n)=>`<option value="${n+1}" ${ch===n+1?'selected':''}>${n+1}</option>`).join('')}
+      </select></div>`;
+  });
+  return h+'</div>';
+}
+
+function renderInput(q,a,ck){
+  const c=ck?(isOk(q,a)?'correct':'wrong'):'';
+  return `<input type="text" class="text-input ${c}" placeholder="Введите ответ..." value="${a||''}"
+    ${ck?'disabled':''} oninput="pickInput(this.value)" onkeydown="if(event.key==='Enter')checkAns()">`;
+}
+
+/* ── HANDLERS ── */
+function pickSingle(i){if(chk[cur])return;ans[cur]=i;render();}
+function toggleMulti(i){
+  if(chk[cur])return;
+  let arr=Array.isArray(ans[cur])?[...ans[cur]]:[];
+  ans[cur]=arr.includes(i)?arr.filter(x=>x!==i):[...arr,i];
+  render();
+}
+function pickMatch(i,v){
+  if(chk[cur])return;
+  let arr=Array.isArray(ans[cur])?[...ans[cur]]:new Array(Q[cur].pairs.length).fill('');
+  arr[i]=v;ans[cur]=arr;
+}
+function pickOrder(i,v){
+  if(chk[cur])return;
+  let arr=Array.isArray(ans[cur])?[...ans[cur]]:new Array(Q[cur].items.length).fill(0);
+  arr[i]=v;ans[cur]=arr;
+}
+function pickInput(v){if(!chk[cur])ans[cur]=v;}
+
+/* ── CHECK ── */
+function checkAns(){
+  const q=Q[cur],a=ans[cur];
+  if(a===null||a===undefined)return;
+  if(q.type==='multi'&&(!Array.isArray(a)||a.length===0))return;
+  if(q.type==='input'&&(!a||a.trim()===''))return;
+  chk[cur]=true;render();
+}
+
+/* ── NAVIGATION ── */
+function navigate(d){const n=cur+d;if(n<0||n>=TOTAL)return;cur=n;render();}
+function goTo(i){cur=i;render();}
+
+/* ── PROGRESS & DOTS ── */
+function updateProgress(){
+  const p=Math.round(((cur+1)/TOTAL)*100);
+  document.getElementById('progressBar').style.width=p+'%';
+  document.getElementById('progressLabel').textContent=`ВОПРОС ${cur+1} / ${TOTAL}`;
+  document.getElementById('progressPct').textContent=p+'%';
+}
+function renderDots(){
+  document.getElementById('dotsWrap').innerHTML=Q.map((q,i)=>{
+    let c='';
+    if(i===cur)c='active';
+    else if(chk[i])c=isOk(q,ans[i])?'correct-dot':'wrong-dot';
+    else if(ans[i]!==null&&ans[i]!==undefined)c='answered';
+    return `<button class="dot ${c}" onclick="goTo(${i})" title="Вопрос ${i+1}"></button>`;
+  }).join('');
+}
+
+/* ── RESULT ── */
+function showResult(){
+  chk=chk.map(()=>true);
+  ['quizArea','dotsWrap','navWrap','progressWrap'].forEach(id=>{
+    document.getElementById(id).style.display='none';
+  });
+
+  let correct=0;
+  const cats={ЗНАНИЕ:{ok:0,tot:0},ПОНИМАНИЕ:{ok:0,tot:0},ПРИМЕНЕНИЕ:{ok:0,tot:0}};
+  Q.forEach((q,i)=>{
+    const ok=isOk(q,ans[i]);
+    if(ok)correct++;
+    if(cats[q.cat]){cats[q.cat].tot++;if(ok)cats[q.cat].ok++;}
+  });
+  const wrong=TOTAL-correct;
+  const score=+(correct/TOTAL*10).toFixed(1);
+  const pct=Math.round(correct/TOTAL*100);
+
+  document.getElementById('scoreNum').textContent=score.toFixed(1);
+  document.getElementById('statCorrect').textContent=correct;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statPct').textContent=pct+'%';
+
+  let title,msg;
+  if(score>=9){title='ОТЛИЧНО!';msg='Превосходный результат! Ты отлично знаешь тему цифровых носителей информации.';}
+  else if(score>=7){title='ХОРОШО!';msg='Хороший результат! Немного повтори материал — и будешь знать тему на отлично.';}
+  else if(score>=5){title='УДОВЛЕТВОРИТЕЛЬНО';msg='Неплохо, но стоит ещё раз изучить тему носителей информации.';}
+  else{title='НУЖНО ПОВТОРИТЬ';msg='Рекомендуем ещё раз изучить тему «Цифровые носители информации» и пройти тест повторно.';}
+
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultMsg').textContent=msg;
+  document.getElementById('btnErrors').disabled=wrong===0;
+  document.getElementById('resultScreen').style.display='block';
+
+  // Animate ring: circumference = 2*PI*75 ≈ 471
+  const C=2*Math.PI*75;
+  setTimeout(()=>{document.getElementById('scoreCircle').style.strokeDashoffset=C-(score/10)*C;},120);
+  setTimeout(()=>drawChart(cats),260);
+}
+
+function drawChart(cats){
+  const cv=document.getElementById('resultChart');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);
+
+  const keys=['ЗНАНИЕ','ПОНИМАНИЕ','ПРИМЕНЕНИЕ'];
+  const labels=['Знание','Понимание','Применение'];
+  const colors=['rgba(0,245,255,0.75)','rgba(0,150,200,0.75)','rgba(21,101,192,0.75)'];
+  const glows=['#00f5ff','#0096c8','#1565c0'];
+  const barW=72,gap=46,startX=62;
+
+  for(let g=0;g<=5;g++){
+    const y=H-36-(g/5)*(H-70);
+    ctx.strokeStyle='rgba(0,245,255,0.07)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(46,y);ctx.lineTo(W-16,y);ctx.stroke();
+    ctx.fillStyle='rgba(0,245,255,0.3)';ctx.font='9px Share Tech Mono,monospace';ctx.textAlign='right';
+    ctx.fillText((g*20)+'%',44,y+3);
+  }
+  ctx.strokeStyle='rgba(0,245,255,0.18)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(47,8);ctx.lineTo(47,H-34);ctx.lineTo(W-14,H-34);ctx.stroke();
+
+  keys.forEach((key,idx)=>{
+    const cat=cats[key];
+    const p=cat.tot>0?(cat.ok/cat.tot):0;
+    const bH=Math.round(p*(H-70));
+    const x=startX+idx*(barW+gap);
+    const y=H-34-bH;
+    ctx.shadowColor=glows[idx];ctx.shadowBlur=14;
+    const gr=ctx.createLinearGradient(x,y,x,H-34);
+    gr.addColorStop(0,colors[idx]);gr.addColorStop(1,'rgba(0,0,0,0.15)');
+    ctx.fillStyle=gr;ctx.fillRect(x,y,barW,bH);ctx.shadowBlur=0;
+    ctx.fillStyle='rgba(255,255,255,0.12)';if(bH>3)ctx.fillRect(x,y,barW,3);
+    if(bH>22){ctx.fillStyle='#fff';ctx.font='bold 12px Orbitron,sans-serif';ctx.textAlign='center';ctx.fillText(Math.round(p*100)+'%',x+barW/2,y+18);}
+    ctx.fillStyle='rgba(0,245,255,0.85)';ctx.font='10px Share Tech Mono,monospace';ctx.textAlign='center';
+    ctx.fillText(cat.ok+'/'+cat.tot,x+barW/2,y-5);
+    ctx.fillStyle='rgba(200,230,244,0.75)';ctx.font='11px Exo 2,sans-serif';ctx.textAlign='center';
+    ctx.fillText(labels[idx],x+barW/2,H-18);
+  });
+}
+
+/* ── ERROR REVIEW ── */
+function showReview(){
+  const errors=Q.map((q,i)=>({q,i,a:ans[i]})).filter(({q,i,a})=>!isOk(q,a));
+  let h='';
+  errors.forEach(({q,i,a})=>{
+    const userStr=fmtAns(q,a);
+    const corrStr=fmtCor(q);
+    h+=`<div class="review-card">
+      <div class="review-q-num">ВОПРОС ${i+1} · ${q.cat}</div>
+      <div class="review-q-text">${q.text}</div>
+      <div class="review-answers">
+        <div class="review-ans-row"><span class="review-ans-label">Ваш ответ:</span><span class="review-ans-val bad">${userStr||'— не ответил'}</span></div>
+        <div class="review-ans-row"><span class="review-ans-label">Верный:</span><span class="review-ans-val good">${corrStr}</span></div>
+      </div>
+      <div class="review-fb">💡 ${q.fb}</div>
+    </div>`;
+  });
+  document.getElementById('reviewTitle').textContent=`РАЗБОР ОШИБОК (${errors.length})`;
+  document.getElementById('reviewContent').innerHTML=h;
+  document.getElementById('resultScreen').style.display='none';
+  document.getElementById('reviewScreen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function backToResult(){
+  document.getElementById('reviewScreen').style.display='none';
+  document.getElementById('resultScreen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function fmtAns(q,a){
+  if(a===null||a===undefined)return '';
+  if(q.type==='single')return q.opts&&a>=0?q.opts[a]:String(a);
+  if(q.type==='multi'){if(!Array.isArray(a))return '';return a.map(i=>q.opts[i]).join(', ');}
+  if(q.type==='match'){if(!Array.isArray(a))return '';return q.pairs.map((p,i)=>`${p.term} → ${a[i]||'?'}`).join(' | ');}
+  if(q.type==='order'){if(!Array.isArray(a))return '';return q.items.map((item,i)=>`${item}(${a[i]||'?'})`).join(', ');}
+  if(q.type==='input')return String(a);
+  return '';
+}
+
+function fmtCor(q){
+  if(q.type==='single')return q.opts[q.cor];
+  if(q.type==='multi')return q.cor.map(i=>q.opts[i]).join(', ');
+  if(q.type==='match')return q.pairs.map(p=>`${p.term} → ${p.def}`).join(' | ');
+  if(q.type==='order'){
+    const sorted=[...q.items.map((item,i)=>({item,pos:q.cor[i]}))].sort((a,b)=>a.pos-b.pos);
+    return sorted.map(x=>x.item).join(' → ');
+  }
+  if(q.type==='input')return q.cor[0];
+  return '';
+}
+
+/* ── RESTART ── */
+function restartQuiz(){
+  ans=new Array(TOTAL).fill(null);
+  chk=new Array(TOTAL).fill(false);
+  cur=0;
+  Q.forEach(q=>{delete q._sh;});
+  ['resultScreen','reviewScreen'].forEach(id=>document.getElementById(id).style.display='none');
+  ['quizArea','dotsWrap','navWrap','progressWrap'].forEach(id=>document.getElementById(id).style.display='');
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── INIT ── */
+render();
+</script>
+</body>
+</html>
